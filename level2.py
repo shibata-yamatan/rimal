@@ -170,7 +170,6 @@ page = st.sidebar.radio(
         "🈶 Kanji",
         "📚 Learning Book",
         "🧠 Training",
-        "🤖 AI Teacher",
         "📊 Progress"
     ]
 )
@@ -191,7 +190,7 @@ if page == "Home":
     <div class="hero">
         <h1>🇯🇵 Welcome to JLPT N2 MASTER</h1>
         <p>Your complete Japanese N2 learning companion</p>
-        <p><b>Created by RIMAL NABIN</b></p>
+        <p><b>Created by RIMAL NABIN & PARIYAR ROHAN</b></p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -516,9 +515,8 @@ elif page == "🧠 Training":
             "Recommended study time: 30–45 minutes."
         )
 
-    
     # --------------------------------------------------------
-    # QUIZ - RANDOM OPTIONS
+    # QUIZ
     # --------------------------------------------------------
 
     with tab2:
@@ -527,36 +525,36 @@ elif page == "🧠 Training":
 
         if len(QUESTIONS) == 0:
 
-            st.warning("No questions found in your Excel file.")
+            st.warning(
+                "No questions found in your Excel file."
+            )
 
         else:
 
+            # Pick a question
             question_index = (
-                st.session_state.quiz_index % len(QUESTIONS)
+                st.session_state.quiz_index
+                % len(QUESTIONS)
             )
 
-            question = QUESTIONS.iloc[question_index]
+            question = QUESTIONS.iloc[
+                question_index
+            ]
 
-            st.markdown(f"### Question {question_index + 1}")
+            st.markdown(
+                f"### Question {question_index + 1}"
+            )
 
-            st.write(question["question"])
+            st.write(
+                question["question"]
+            )
 
-            # Randomize answer choices once per question
-            shuffle_key = f"options_{question_index}"
-
-            if shuffle_key not in st.session_state:
-                options = [
-                    str(question["option1"]),
-                    str(question["option2"]),
-                    str(question["option3"]),
-                    str(question["option4"])
-                ]
-
-                random.shuffle(options)
-
-                st.session_state[shuffle_key] = options
-
-            options = st.session_state[shuffle_key]
+            options = [
+                str(question["option1"]),
+                str(question["option2"]),
+                str(question["option3"]),
+                str(question["option4"])
+            ]
 
             answer = st.radio(
                 "Choose your answer:",
@@ -568,26 +566,38 @@ elif page == "🧠 Training":
 
             with col1:
 
-                if st.button("✅ Check Answer", key=f"check_{question_index}"):
+                if st.button(
+                    "✅ Check Answer",
+                    key=f"check_{question_index}"
+                ):
 
-                    correct = str(question["answer"]).strip()
+                    correct = str(
+                        question["answer"]
+                    )
 
                     st.session_state.answered += 1
 
-                    if answer.strip() == correct:
+                    if answer == correct:
 
-                        st.success("🎉 Correct!")
+                        st.success(
+                            "🎉 Correct!"
+                        )
+
                         st.session_state.score += 1
 
                     else:
 
                         st.error(
-                            f"❌ Incorrect!\n\nCorrect answer: {correct}"
+                            f"❌ Incorrect!\n\n"
+                            f"Correct answer: {correct}"
                         )
 
             with col2:
 
-                if st.button("➡️ Next Question", key=f"next_{question_index}"):
+                if st.button(
+                    "➡️ Next Question",
+                    key=f"next_{question_index}"
+                ):
 
                     st.session_state.quiz_index += 1
 
@@ -595,8 +605,10 @@ elif page == "🧠 Training":
 
             st.markdown("---")
 
-            st.write(f"🏆 Score: **{st.session_state.score}**")
-
+            st.write(
+                f"🏆 Score: "
+                f"**{st.session_state.score}**"
+            )
 
     # --------------------------------------------------------
     # MOCK TEST
@@ -624,23 +636,6 @@ elif page == "🧠 Training":
             "You can add hundreds of questions to Excel "
             "and use them here."
         )
-
-# ============================================================
-# AI TEACHER
-# ============================================================
-
-elif page == "🤖 AI Teacher":
-
-    st.title("🤖 AI Japanese Teacher")
-
-    st.write(
-        "Ask your AI teacher about JLPT N2."
-    )
-
-    st.info(
-        "💡 You can ask in English or Japanese."
-    )
-
     # --------------------------------------------------------
     # API KEY CHECK
     # --------------------------------------------------------
